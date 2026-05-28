@@ -1,0 +1,74 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: self0devloper
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: composer
+
+useDotenv: true
+
+provider:
+    name: aws
+    region: ${opt:region, 'ap-south-1'}
+    runtime: nodejs20.x
+    architecture: arm64
+    memorySize: 512
+    timeout: 29
+    environment:
+        AWS_NODEJS_CONNECTION_REUSE_ENABLED: "1"
+        COMPOSER_MAX_FAN_OUT: ${env:COMPOSER_MAX_FAN_OUT, '3'}
+        COMPOSER_FAN_OUT_JITTER_MS: ${env:COMPOSER_FAN_OUT_JITTER_MS, '150'}
+        COMPOSER_ENABLE_STEP_METRICS: ${env:COMPOSER_ENABLE_STEP_METRICS, '1'}
+    tracing:
+        apiGateway: true
+        lambda: true
+    logs:
+        restApi: true
+        httpApi: true
+    apiGateway:
+        binaryMediaTypes:
+            - "multipart/form-data"
+            - "image/*"
+    iam:
+        role:
+            statements:
+                - Effect: "Allow"
+                  Action:
+                      - "xray:PutTraceSegments"
+                      - "xray:PutTelemetryRecords"
+                  Resource: "*"
+    # Uncomment to easily set up a custom domain. Read the docs for more details:
+    # https://www.serverless.com/framework/docs/providers/aws/guide/domains
+    # domain: api.example.com
+
+custom:
+    esbuild:
+        bundle: true
+        minify: true
+        sourcemap: false
+        treeShaking: true
+        keepNames: false
+        exclude:
+            - "@aws-sdk/client-lambda"
+            - "aws-lambda"
+        target: "node20"
+        platform: "node"
+        concurrency: 10
+
+package:
+    individually: true
+    patterns:
+        - "!node_modules/**"
+        - "!.git/**"
+        - "!.vscode/**"
+        - "!tsconfig.json"
+        - "!package-lock.json"
+
+plugins:
+    - serverless-esbuild
+    - serverless-dotenv-plugin
+    - serverless-offline
+
+functions:
+    api:
+        handler: handler.handler
+        events:
+            - httpApi: "*"

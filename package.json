@@ -1,0 +1,39 @@
+{
+  "name": "composer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "scripts": {
+    "dev": "serverless offline",
+    "start": "serverless offline start",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:load": "k6 run -e SCENARIO=load --out csv=k6-load-result-load.csv tests/load-test.js",
+    "test:load:smoke": "k6 run -e SCENARIO=smoke --out csv=k6-load-result-smoke.csv tests/load-test.js",
+    "test:load:stress": "k6 run -e SCENARIO=stress --out csv=k6-load-result-stress.csv tests/load-test.js",
+    "test:load:spike": "k6 run -e SCENARIO=spike --out csv=k6-load-result-spike.csv tests/load-test.js"
+  },
+  "dependencies": {
+    "aws-xray-sdk-core": "^3.12.0",
+    "express": "^4.22.1",
+    "form-data": "^4.0.5",
+    "k6": "^0.0.0",
+    "multer": "^2.1.1",
+    "serverless-http": "^3.2.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.6.0",
+    "@types/supertest": "^7.2.0",
+    "esbuild": "^0.28.0",
+    "jest": "^30.4.2",
+    "serverless-dotenv-plugin": "^6.0.0",
+    "serverless-esbuild": "^1.57.1",
+    "serverless-offline": "^13.9.0",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.9",
+    "typescript": "^6.0.3"
+  }
+}

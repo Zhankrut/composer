@@ -1,0 +1,4 @@
+Test Name,Status,Duration (ms),Error
+Composer API tests GET /health should return 200 OK,passed,50,
+Composer API tests POST /composer without payload should return 400,passed,29,
+Composer API tests POST /composer with invalid flowId should return 404,passed,6,
